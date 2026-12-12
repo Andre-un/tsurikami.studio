@@ -1,0 +1,21 @@
+---
+import artists from '../data/artists.json';
+---
+<section id="artysci" class="wrap sec">
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow">03 — ARTYŚCI</p>
+      <h2 class="h2">Nasz połów</h2>
+    </div>
+    <p>Artyści, z którymi nagrywamy i których rozwijamy. Każdy profil prowadzi do jego utworów w bibliotece.</p>
+  </div>
+  <div class="artists">
+    {artists.map((a) => (
+      <article class="artist">
+        <img src={a.image} alt={`${a.name} w studiu`} width="1600" height="1067" loading="lazy" decoding="async" />
+        <div class="artist-top"><h3>{a.name}</h3><span class="mono muted" style="font-size:12px">{a.genre}</span></div>
+        <p>{a.bio}</p>
+      </article>
+    ))}
+  </div>
+</section>

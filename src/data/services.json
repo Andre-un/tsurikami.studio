@@ -1,0 +1,30 @@
+[
+  {
+    "kanji": "一",
+    "title": "Nagrania",
+    "text": "Wokale, instrumenty, całe zespoły. [Opis sali i sprzętu]",
+    "image": "/img/p5.jpg",
+    "alt": "Nagrywanie gitary przy oknie studia"
+  },
+  {
+    "kanji": "二",
+    "title": "Mix i mastering",
+    "text": "Doprowadzamy numer do wersji gotowej na streaming i winyl.",
+    "image": "/img/p7.jpg",
+    "alt": "Praca nad miksem przy komputerze"
+  },
+  {
+    "kanji": "三",
+    "title": "Produkcja",
+    "text": "Bity, aranże i praca nad brzmieniem od pierwszego szkicu.",
+    "image": "/img/p4.jpg",
+    "alt": "Gra na klawiszach podczas produkcji"
+  },
+  {
+    "kanji": "四",
+    "title": "Rozwój artystów",
+    "text": "Pomagamy z wydaniem, wizerunkiem i kolejnymi krokami.",
+    "image": "/img/p2.jpg",
+    "alt": "Chwila przerwy na balkonie nad podwórkiem"
+  }
+]

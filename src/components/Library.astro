@@ -1,0 +1,93 @@
+---
+import tracks from '../data/tracks.json';
+const genres = ['Wszystkie', ...new Set(tracks.map((t) => t.genre))];
+const play = '<svg class="ico-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12 7 L3 12.5 Z" fill="currentColor"/></svg>';
+const pause = '<svg class="ico-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>';
+---
+<section id="biblioteka" class="library" data-library>
+  <div class="wrap sec">
+    <div class="sec-head" style="margin-bottom:36px">
+      <div>
+        <p class="eyebrow">04 — BIBLIOTEKA</p>
+        <h2 class="h2">Katalog utworów</h2>
+      </div>
+      <label class="search">SZUKAJ
+        <input type="search" placeholder="Tytuł lub artysta" data-q />
+      </label>
+    </div>
+    <div class="chips" role="group" aria-label="Filtruj po gatunku">
+      {genres.map((g, i) => <button type="button" class="chip" data-genre={g} aria-pressed={i === 0 ? 'true' : 'false'}>{g}</button>)}
+    </div>
+    <div role="table" aria-label="Utwory">
+      <div class="trow head" role="row">
+        <span></span><span>#</span><span>TYTUŁ</span><span>ARTYSTA</span><span>GATUNEK</span><span>ROK</span><span class="r">CZAS</span>
+      </div>
+      {tracks.map((t, i) => (
+        <div class="trow" role="row" data-track={i} data-genre={t.genre} data-search={`${t.title} ${t.artist}`.toLowerCase()}>
+          <button type="button" class="row-play" aria-label={`Odtwórz: ${t.title}`} set:html={play + pause} />
+          <span class="m" data-no>{String(i + 1).padStart(2, '0')}</span>
+          <span class="t">{t.title}</span>
+          <span style="color:var(--paper-2)">{t.artist}</span>
+          <span class="m" style="font-size:12px">{t.genre}</span>
+          <span class="m">{t.year}</span>
+          <span class="m r">{t.time}</span>
+        </div>
+      ))}
+      <p data-empty hidden style="padding:32px 12px;margin:0;color:var(--muted-2)">Brak utworów dla tego filtra.</p>
+    </div>
+    <div class="now" data-now hidden aria-live="polite">
+      <span class="mono" style="font-size:12px;letter-spacing:.15em;color:var(--accent)">TERAZ GRA</span>
+      <span style="font-weight:600" data-now-title></span>
+      <span class="muted" data-now-artist></span>
+      <div class="bar"><i></i></div>
+      <span class="m mono muted" style="font-size:13px" data-now-time></span>
+    </div>
+    <p class="note">Dane utworów to przykłady do podmiany w <code>src/data/tracks.json</code>. Pole <code>src</code> może wskazywać plik audio.</p>
+  </div>
+</section>
+
+<script>
+  import { player } from '../scripts/player';
+  const root = document.querySelector<HTMLElement>('[data-library]')!;
+  const rows = [...root.querySelectorAll<HTMLElement>('.trow[data-track]')];
+  const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-genre].chip')];
+  const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+  let genre = 'Wszystkie';
+
+  function filter() {
+    const s = q.value.trim().toLowerCase();
+    let n = 0;
+    rows.forEach((r) => {
+      const ok = (genre === 'Wszystkie' || r.dataset.genre === genre) && (!s || r.dataset.search!.includes(s));
+      r.hidden = !ok;
+      if (ok) r.querySelector('[data-no]')!.textContent = String(++n).padStart(2, '0');
+    });
+    root.querySelector<HTMLElement>('[data-empty]')!.hidden = n > 0;
+  }
+  chips.forEach((c) => c.addEventListener('click', () => {
+    genre = c.dataset.genre!;
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    filter();
+  }));
+  q.addEventListener('input', filter);
+
+  rows.forEach((r) => {
+    const i = Number(r.dataset.track);
+    r.querySelector('button')!.addEventListener('click', () => player.toggle({ kind: 'track', index: i }));
+  });
+
+  player.subscribe((st) => {
+    rows.forEach((r) => {
+      const on = st?.kind === 'track' && st.index === Number(r.dataset.track);
+      r.classList.toggle('playing', on);
+      r.querySelector('button')!.setAttribute('aria-label', `${on ? 'Pauza' : 'Odtwórz'}: ${r.querySelector('.t')!.textContent}`);
+    });
+    const now = root.querySelector<HTMLElement>('[data-now]')!;
+    now.hidden = st?.kind !== 'track';
+    if (st?.kind === 'track') {
+      root.querySelector('[data-now-title]')!.textContent = st.meta.title;
+      root.querySelector('[data-now-artist]')!.textContent = st.meta.artist;
+      root.querySelector('[data-now-time]')!.textContent = `0:00 / ${st.meta.time}`;
+    }
+  });
+</script>

@@ -1,0 +1,89 @@
+---
+import albums from '../data/albums.json';
+const label = (c: string) => (c === '#2B2824' || c === '#1F2A2A' ? '#F0553A' : c);
+---
+<section id="albumy" class="wrap sec" data-albums>
+  <div class="sec-head" style="margin-bottom:40px">
+    <div>
+      <p class="eyebrow">05 — ALBUMY</p>
+      <h2 class="h2">Albumy z naszej sieci</h2>
+    </div>
+    <p>Płyty artystów z sieci Tsurikami. Wybierz album z rzędu, a wysunie się na górę i zacznie się kręcić.</p>
+  </div>
+
+  <div class="deck-card" data-deck hidden aria-live="polite">
+    <div class="deck" aria-hidden="true">
+      <div class="disc">
+        <svg width="228" height="228" viewBox="0 0 228 228">
+          <circle cx="114" cy="114" r="113" fill="#111110" />
+          {[100, 86, 72, 58].map((r) => <circle cx="114" cy="114" r={r} fill="none" stroke="#262522" stroke-width="1" />)}
+          <circle cx="114" cy="114" r="38" fill="#F0553A" data-label />
+          <rect x="104" y="84" width="20" height="6" fill="#0E0E0C" />
+          <circle cx="114" cy="114" r="4" fill="#0E0E0C" />
+        </svg>
+      </div>
+      <div class="sleeve" data-sleeve><b data-no></b><small>TSURIKAMI · 釣神</small></div>
+    </div>
+    <div class="deck-info">
+      <p class="mono" style="margin:0 0 8px;font-size:12px;letter-spacing:.18em;color:var(--accent)">TERAZ GRA · <span data-meta></span></p>
+      <p class="t" data-title></p>
+      <p style="margin:8px 0 0;font-size:20px;color:var(--paper-2)" data-artist></p>
+      <div class="deck-ctrl">
+        <button type="button" class="play-btn" style="width:56px;height:56px" data-stop aria-label="Pauza">
+          <svg width="18" height="18" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor" /><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor" /></svg>
+        </button>
+        <div class="bar"><i></i></div>
+        <span class="mono muted" style="font-size:13px" data-time></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rack">
+    <p class="mono" style="margin:0;padding:14px 28px 0;font-size:11px;letter-spacing:.2em;color:var(--muted-2)">WYBIERZ PŁYTĘ</p>
+    <div class="rack-row">
+      {albums.map((a, i) => (
+        <button type="button" class="rec" data-album={i} data-label={label(a.cover)} aria-label={`Odtwórz album: ${a.title}`}>
+          <span class="rec-disc" aria-hidden="true"></span>
+          <div class="rec-cover" style={`background-color:${a.cover};color:${a.ink};${a.image ? `background-image:url(${a.image});` : ''}`}>
+            <b>{String(i + 1).padStart(2, '0')}</b>
+            <small>TSURIKAMI</small>
+          </div>
+          <span class="t">{a.title}</span>
+          <span class="a">{a.artist} · {a.tracks}</span>
+        </button>
+      ))}
+    </div>
+    <div class="rail" aria-hidden="true"></div>
+  </div>
+</section>
+
+<script>
+  import { player } from '../scripts/player';
+  import albums from '../data/albums.json';
+  const root = document.querySelector<HTMLElement>('[data-albums]')!;
+  const deck = root.querySelector<HTMLElement>('[data-deck]')!;
+  const recs = [...root.querySelectorAll<HTMLButtonElement>('[data-album]')];
+  const $ = (s: string) => deck.querySelector<HTMLElement>(s)!;
+
+  recs.forEach((b) => b.addEventListener('click', () => player.play({ kind: 'album', index: Number(b.dataset.album) })));
+  $('[data-stop]').addEventListener('click', () => player.stop());
+
+  let shown = -1;
+  player.subscribe((st) => {
+    const idx = st?.kind === 'album' ? st.index : -1;
+    recs.forEach((b) => (b.hidden = Number(b.dataset.album) === idx));
+    if (idx < 0) { deck.hidden = true; shown = -1; return; }
+    if (idx === shown) return;
+    shown = idx;
+    const a = albums[idx];
+    const sleeve = $('[data-sleeve]');
+    Object.assign(sleeve.style, { backgroundColor: a.cover, color: a.ink, backgroundImage: a.image ? `url(${a.image})` : '' });
+    $('[data-no]').textContent = String(idx + 1).padStart(2, '0');
+    deck.querySelector('[data-label]')!.setAttribute('fill', recs[idx].dataset.label!);
+    $('[data-meta]').textContent = `${a.genre} · ${a.year}`;
+    $('[data-title]').textContent = a.title;
+    $('[data-artist]').textContent = a.artist;
+    $('[data-time]').textContent = a.tracks;
+    deck.hidden = true; void deck.offsetWidth; deck.hidden = false; // restart animacji
+  });
+</script>

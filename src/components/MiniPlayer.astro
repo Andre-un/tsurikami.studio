@@ -1,0 +1,34 @@
+---
+const bars = Array.from({ length: 48 }, (_, i) => {
+  const env = 0.35 + 0.65 * Math.abs(Math.sin(i * 0.21) * Math.cos(i * 0.057));
+  const jitter = 0.55 + 0.45 * Math.abs(Math.sin(i * 1.7 + 0.4));
+  return { h: Math.max(3, Math.round(24 * env * jitter)), hot: i % 9 === 0 };
+});
+---
+<div class="mini" data-mini>
+  <button type="button" class="play-btn" data-mini-btn aria-label="Odtwórz" aria-pressed="false">
+    <svg class="ico-play" width="24" height="24" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5 L12.5 7 L3.5 12.5 Z" fill="currentColor" /></svg>
+    <svg class="ico-pause" width="22" height="22" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor" /><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor" /></svg>
+  </button>
+  <div class="wave" aria-hidden="true">
+    {bars.map((b, i) => <span class={b.hot ? 'hot' : undefined} style={`--h:${b.h}px;--i:${i}`}></span>)}
+  </div>
+</div>
+
+<script>
+  import { player } from '../scripts/player';
+  const mini = document.querySelector<HTMLElement>('[data-mini]')!;
+  const btn = mini.querySelector<HTMLButtonElement>('[data-mini-btn]')!;
+  btn.addEventListener('click', () => (player.state ? player.stop() : player.play({ kind: 'ambient', index: 0 })));
+  player.subscribe((st) => {
+    mini.classList.toggle('playing', !!st);
+    btn.setAttribute('aria-pressed', String(!!st));
+    btn.setAttribute('aria-label', st ? 'Zatrzymaj odtwarzanie' : 'Odtwórz');
+  });
+  // Chowaj mini odtwarzacz nad katalogiem utworów, żeby nie dublował przycisków play.
+  const lib = document.getElementById('biblioteka');
+  if (lib) {
+    const io = new IntersectionObserver(([e]) => mini.classList.toggle('hidden', e.isIntersecting), { rootMargin: '0px 0px -110px 0px' });
+    io.observe(lib);
+  }
+</script>

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "[Artysta A]",
+    "genre": "[GATUNEK]",
+    "bio": "[Jedno zdanie o artyście: brzmienie, skąd jest, co wydał.]",
+    "image": "/img/p3.jpg"
+  },
+  {
+    "name": "[Artysta B]",
+    "genre": "[GATUNEK]",
+    "bio": "[Jedno zdanie o artyście: brzmienie, skąd jest, co wydał.]",
+    "image": "/img/p1.jpg"
+  },
+  {
+    "name": "[Artysta C]",
+    "genre": "[GATUNEK]",
+    "bio": "[Jedno zdanie o artyście: brzmienie, skąd jest, co wydał.]",
+    "image": "/img/p6.jpg"
+  }
+]

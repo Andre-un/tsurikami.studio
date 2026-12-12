@@ -1,0 +1,26 @@
+---
+import platforms from '../data/platforms.json';
+import site from '../data/site.json';
+---
+<footer id="kontakt" class="footer">
+  <div class="wrap footer-inner">
+    <p class="mono" style="margin:0 0 20px;font-size:13px;letter-spacing:.2em">SŁUCHAJ NAS WSZĘDZIE</p>
+    <div class="plats">
+      {platforms.map((p) => (
+        <a href={p.url} aria-label={`Tsurikami na ${p.name}`} target={p.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d={p.path} fill="currentColor" /></svg>
+          <span>{p.name.toUpperCase()}</span>
+        </a>
+      ))}
+    </div>
+    <div class="contact">
+      <div>
+        <a href={`mailto:${site.email}`} style="font-weight:600">{site.email}</a>
+        <span>{site.address}</span>
+        <span>{site.phone}</span>
+      </div>
+      <span style="font-family:var(--serif);font-size:64px;font-weight:800;line-height:1" aria-hidden="true">釣神</span>
+    </div>
+    <p class="copy">© {new Date().getFullYear()} TSURIKAMI STUDIO · 釣神</p>
+  </div>
+</footer>

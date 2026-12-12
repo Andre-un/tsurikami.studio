@@ -1,0 +1,29 @@
+{
+  "email": "hello@tsurikami.studio",
+  "address": "[Adres studia], [Miasto]",
+  "phone": "[Telefon]",
+  "founders": [
+    {
+      "name": "[Imię Nazwisko]",
+      "role": "[ROLA, NP. PRODUCENT]",
+      "bio": "[Kilka zdań o założycielu: skąd jest, z kim pracował, za co odpowiada w studiu i co go kręci w muzyce.]"
+    },
+    {
+      "name": "[Imię Nazwisko]",
+      "role": "[ROLA, NP. REALIZATOR]",
+      "bio": "[Kilka zdań o założycielu: skąd jest, z kim pracował, za co odpowiada w studiu i co go kręci w muzyce.]"
+    }
+  ],
+  "booking": {
+    "hours": [
+      "10:00",
+      "14:00",
+      "18:00",
+      "22:00"
+    ],
+    "monthsAhead": 2,
+    "closedWeekdays": [
+      0
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+---
+import site from '../data/site.json';
+const [a, b] = site.founders;
+const layers = [2, 4, 6, 8, 10, 12];
+---
+<section id="o-nas">
+  <div class="wrap sec">
+    <div class="about-head">
+      <p class="eyebrow">01 — O NAS</p>
+      <h2 class="h2">Cierpliwość i dobre ucho.</h2>
+      <p class="lead">釣 (tsuri) to łowienie, 神 (kami) to duch. Nazwa mówi, jak pracujemy: spokojnie czekamy na moment, w którym utwór zaczyna żyć, i wtedy go łapiemy.</p>
+    </div>
+    <div class="about-row">
+      <div class="founder left">
+        <p class="eyebrow" style="font-size:12px;margin-bottom:6px">ZAŁOŻYCIEL</p>
+        <h3>{a.name}</h3>
+        <p class="role">{a.role}</p>
+        <p class="bio">{a.bio}</p>
+      </div>
+      <div class="stage" role="img" aria-label="Dwaj założyciele stoją oparci o siebie plecami, z założonymi rękami">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="duo" aria-hidden="true">
+          {layers.map((z) => <img src="/img/front-dark.svg" alt="" style={`transform: translateZ(${z}px)`} />)}
+          <img src="/img/front-lit.svg" alt="" style="transform: translateZ(14px)" />
+          {layers.map((z) => <img src="/img/front-dark.svg" alt="" style={`transform: rotateY(180deg) translateZ(${z}px)`} />)}
+          <img src="/img/front-lit.svg" alt="" style="transform: rotateY(180deg) translateZ(14px)" />
+          <img class="prof" src="/img/profile.svg" alt="" />
+        </div>
+      </div>
+      <div class="founder">
+        <p class="eyebrow" style="font-size:12px;margin-bottom:6px">ZAŁOŻYCIEL</p>
+        <h3>{b.name}</h3>
+        <p class="role">{b.role}</p>
+        <p class="bio">{b.bio}</p>
+      </div>
+    </div>
+  </div>
+</section>

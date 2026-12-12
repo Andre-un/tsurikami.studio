@@ -1,0 +1,110 @@
+---
+import site from '../data/site.json';
+const cfg = JSON.stringify(site.booking);
+---
+<div id="rezerwacja" class="cal" data-cal={cfg}>
+  <div class="cal-head">
+    <button type="button" class="cal-nav" data-prev aria-label="Poprzedni miesiąc">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+    </button>
+    <div>
+      <p class="mono" style="font-size:11px;letter-spacing:.18em;color:var(--accent)">WYBIERZ DATĘ I ZAREZERWUJ</p>
+      <p class="cal-title" data-month aria-live="polite">&nbsp;</p>
+    </div>
+    <button type="button" class="cal-nav" data-next aria-label="Następny miesiąc">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+    </button>
+  </div>
+  <div class="cal-grid" aria-hidden="true">
+    {['PN', 'WT', 'ŚR', 'CZ', 'PT', 'SO', 'ND'].map((d) => <span class="cal-dow">{d}</span>)}
+  </div>
+  <div class="cal-grid" data-days></div>
+  <div class="legend">
+    <span><i style="border:1.5px solid var(--paper)"></i>Wolne</span>
+    <span><i style="background:var(--line-2)"></i>Zajęte</span>
+    <span><i style="background:var(--accent)"></i>Wybrane</span>
+  </div>
+  <div class="slots" data-slots hidden>
+    <p style="margin:0 0 8px;font-size:13px;color:var(--paper-2)"><span data-daylabel></span> · wybierz godzinę</p>
+    <div class="slots-grid" data-slotgrid></div>
+    <button type="button" class="book" data-book disabled>Wybierz godzinę</button>
+  </div>
+  <div class="booked" data-booked hidden role="status">
+    <p style="font-weight:600">Termin wstępnie zarezerwowany</p>
+    <p style="margin-top:4px;font-size:14px"><span data-bookedlabel></span>. Potwierdzimy mailowo.</p>
+    <button type="button" data-reset>Wybierz inny termin</button>
+  </div>
+  <noscript><p style="margin:12px 0 0">Napisz do nas, żeby zarezerwować sesję.</p></noscript>
+</div>
+
+<script>
+  // Dane zajętości są przykładowe. Podmień getBusy() na zapytanie do Cal.com / Google Calendar.
+  const root = document.querySelector<HTMLElement>('[data-cal]')!;
+  const cfg = JSON.parse(root.dataset.cal!) as { hours: string[]; monthsAhead: number; closedWeekdays: number[] };
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const MONTHS = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+  const GEN = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let off = 0; let day: Date | null = null; let slot: string | null = null;
+
+  const taken = (d: Date, h: number) => ((d.getDate() * 7 + d.getMonth() * 5 + h * 3 + d.getFullYear()) % 4 === 0) || ((d.getDate() + h) % 5 === 0);
+  const label = (d: Date) => `${d.getDate()} ${GEN[d.getMonth()]}`;
+
+  function render() {
+    const base = new Date(today.getFullYear(), today.getMonth() + off, 1);
+    const Y = base.getFullYear(), M = base.getMonth();
+    $('[data-month]').textContent = `${MONTHS[M][0].toUpperCase()}${MONTHS[M].slice(1)} ${Y}`;
+    $<HTMLButtonElement>('[data-prev]').disabled = off <= 0;
+    $<HTMLButtonElement>('[data-next]').disabled = off >= cfg.monthsAhead;
+    const grid = $('[data-days]'); grid.replaceChildren();
+    const lead = (base.getDay() + 6) % 7;
+    for (let i = 0; i < lead; i++) grid.append(document.createElement('span'));
+    const n = new Date(Y, M + 1, 0).getDate();
+    for (let d = 1; d <= n; d++) {
+      const date = new Date(Y, M, d);
+      const past = date < today;
+      const free = !past && !cfg.closedWeekdays.includes(date.getDay()) && cfg.hours.some((_, h) => !taken(date, h));
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = String(d);
+      b.className = 'day ' + (past ? 'past' : free ? 'free' : 'busy');
+      if (day && +day === +date) b.classList.add('sel');
+      b.disabled = !free;
+      b.setAttribute('aria-label', `${label(date)}${free ? ', wolne terminy' : past ? ', minął' : ', zajęte'}`);
+      b.addEventListener('click', () => { day = date; slot = null; showBooked(null); render(); });
+      grid.append(b);
+    }
+    const slots = $('[data-slots]');
+    const inMonth = day && day.getMonth() === M && day.getFullYear() === Y;
+    slots.hidden = !inMonth || !$('[data-booked]').hidden;
+    if (inMonth && day) {
+      $('[data-daylabel]').textContent = label(day);
+      const sg = $('[data-slotgrid]'); sg.replaceChildren();
+      cfg.hours.forEach((hh, h) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'slot' + (slot === hh ? ' sel' : ''); b.textContent = hh;
+        b.disabled = taken(day!, h);
+        b.setAttribute('aria-label', `${hh}${b.disabled ? ', zajęte' : ', wolne'}`);
+        b.addEventListener('click', () => { slot = hh; render(); });
+        sg.append(b);
+      });
+      const book = $<HTMLButtonElement>('[data-book]');
+      book.disabled = !slot;
+      book.textContent = slot ? `Zarezerwuj ${label(day)}, ${slot}` : 'Wybierz godzinę';
+    }
+  }
+
+  function showBooked(text: string | null) {
+    $('[data-booked]').hidden = !text;
+    if (text) $('[data-bookedlabel]').textContent = text;
+  }
+
+  $('[data-prev]').addEventListener('click', () => { off = Math.max(0, off - 1); render(); });
+  $('[data-next]').addEventListener('click', () => { off = Math.min(cfg.monthsAhead, off + 1); render(); });
+  $('[data-book]').addEventListener('click', () => {
+    if (!day || !slot) return;
+    // TODO: wyślij rezerwację (formularz / API). Na razie tylko potwierdzenie w UI.
+    showBooked(`${label(day)}, godz. ${slot}`); render();
+  });
+  $('[data-reset]').addEventListener('click', () => { day = null; slot = null; showBooked(null); render(); });
+  render();
+</script>

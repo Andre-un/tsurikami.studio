@@ -1,0 +1,48 @@
+---
+const links = [
+  ['o-nas', 'O nas'], ['studio', 'Studio'], ['artysci', 'Artyści'],
+  ['biblioteka', 'Biblioteka'], ['albumy', 'Albumy'], ['kontakt', 'Kontakt'],
+];
+---
+<header class="nav-bar">
+  <nav class="nav wrap" aria-label="Główna nawigacja">
+    <a href="#top" class="brand" aria-label="Tsurikami Studio, na górę strony">
+      <span class="brand-k" aria-hidden="true">釣神</span>
+      <span class="brand-t">TSURIKAMI.STUDIO</span>
+    </a>
+    <div class="navlinks" data-navlinks>
+      <span class="nav-pill" aria-hidden="true" data-pill></span>
+      {links.map(([id, label]) => <a href={`#${id}`} data-k={id}>{label}</a>)}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-navlinks]')!;
+  const pill = box.querySelector<HTMLElement>('[data-pill]')!;
+  const links = [...box.querySelectorAll<HTMLAnchorElement>('a[data-k]')];
+  const sections = links.map((a) => document.getElementById(a.dataset.k!)).filter(Boolean) as HTMLElement[];
+
+  function setActive(id: string | null) {
+    links.forEach((a) => (a.dataset.k === id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    const a = links.find((l) => l.dataset.k === id);
+    if (!a) { pill.style.opacity = '0'; return; }
+    Object.assign(pill.style, { opacity: '1', left: `${a.offsetLeft}px`, top: `${a.offsetTop}px`, width: `${a.offsetWidth}px`, height: `${a.offsetHeight}px` });
+  }
+
+  function sync() {
+    let id: string | null = null;
+    for (const s of sections) if (s.getBoundingClientRect().top <= 140) id = s.id;
+    const se = document.scrollingElement!;
+    if (se.scrollTop + se.clientHeight >= se.scrollHeight - 4) id = 'kontakt';
+    setActive(id);
+  }
+
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { sync(); ticking = false; }); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  links.forEach((a) => a.addEventListener('click', () => setActive(a.dataset.k!)));
+  document.fonts?.ready.then(sync);
+  sync();
+</script>

@@ -1,0 +1,66 @@
+[
+  {
+    "title": "[Tytuł utworu 01]",
+    "artist": "[Artysta A]",
+    "genre": "Hip-hop",
+    "year": "2026",
+    "time": "3:12",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł utworu 02]",
+    "artist": "[Artysta B]",
+    "genre": "R&B",
+    "year": "2026",
+    "time": "2:58",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł utworu 03]",
+    "artist": "[Artysta C]",
+    "genre": "Elektronika",
+    "year": "2025",
+    "time": "4:21",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł utworu 04]",
+    "artist": "[Artysta A]",
+    "genre": "Hip-hop",
+    "year": "2025",
+    "time": "2:44",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł utworu 05]",
+    "artist": "[Artysta D]",
+    "genre": "Alternatywa",
+    "year": "2025",
+    "time": "3:37",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł utworu 06]",
+    "artist": "[Artysta B]",
+    "genre": "R&B",
+    "year": "2024",
+    "time": "3:05",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł utworu 07]",
+    "artist": "[Artysta C]",
+    "genre": "Elektronika",
+    "year": "2024",
+    "time": "5:02",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł utworu 08]",
+    "artist": "[Artysta D]",
+    "genre": "Alternatywa",
+    "year": "2024",
+    "time": "3:49",
+    "src": ""
+  }
+]

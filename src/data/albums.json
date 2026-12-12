@@ -1,0 +1,68 @@
+[
+  {
+    "title": "[Tytuł albumu 01]",
+    "artist": "[Artysta A]",
+    "genre": "[GATUNEK]",
+    "year": "[ROK]",
+    "tracks": "[X] utworów",
+    "cover": "#F0553A",
+    "ink": "#0E0E0C",
+    "image": "",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł albumu 02]",
+    "artist": "[Artysta B]",
+    "genre": "[GATUNEK]",
+    "year": "[ROK]",
+    "tracks": "[X] utworów",
+    "cover": "#2B2824",
+    "ink": "#EDE7DA",
+    "image": "",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł albumu 03]",
+    "artist": "[Artysta C]",
+    "genre": "[GATUNEK]",
+    "year": "[ROK]",
+    "tracks": "[X] utworów",
+    "cover": "#EDE7DA",
+    "ink": "#0E0E0C",
+    "image": "",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł albumu 04]",
+    "artist": "[Artysta D]",
+    "genre": "[GATUNEK]",
+    "year": "[ROK]",
+    "tracks": "[X] utworów",
+    "cover": "#3A1E17",
+    "ink": "#F0553A",
+    "image": "",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł albumu 05]",
+    "artist": "[Artysta A]",
+    "genre": "[GATUNEK]",
+    "year": "[ROK]",
+    "tracks": "[X] utworów",
+    "cover": "#1F2A2A",
+    "ink": "#EDE7DA",
+    "image": "",
+    "src": ""
+  },
+  {
+    "title": "[Tytuł albumu 06]",
+    "artist": "[Artysta B]",
+    "genre": "[GATUNEK]",
+    "year": "[ROK]",
+    "tracks": "[X] utworów",
+    "cover": "#C9C3B6",
+    "ink": "#0E0E0C",
+    "image": "",
+    "src": ""
+  }
+]
