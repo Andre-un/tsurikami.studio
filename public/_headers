@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers.
+/*
+  # Site not launched yet: keep every page out of search engines.
+  # Remove this line on launch day.
+  X-Robots-Tag: noindex, nofollow
